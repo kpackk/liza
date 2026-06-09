@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0809">
+<title>Лизе ❤️❤️❤️❤️❤️</title>
+<meta property="og:title" content="Лиза, у меня к тебе один вопрос…">
+<meta property="og:description" content="Открой — это тебе ❤️❤️❤️❤️❤️">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kpackk.github.io/liza/img/hero-bw.jpg">
+<meta property="og:url" content="https://kpackk.github.io/liza/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0809;
+    --bg2:#170c0e;
+    --velvet:#5b1620;
+    --velvet-dark:#3c0e16;
+    --gold:#e8b56a;
+    --gold-soft:#caa05f;
+    --cream:#f3e6d6;
+    --muted:#b9a08e;
+    --red:#e0314b;
+    --serif:"Playfair Display", Georgia, serif;
+    --sans:"Manrope", -apple-system, system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  ::selection{background:var(--velvet);color:var(--cream)}
+
+  /* ---------- canvas для сердечек ---------- */
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+  /* ---------- общие ---------- */
+  .wrap{max-width:680px;margin:0 auto;padding:0 22px}
+  section{padding:58px 0}
+  .kicker{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-soft);text-align:center;margin-bottom:14px;font-weight:600;
+  }
+  h2{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(26px,7vw,34px);line-height:1.25;
+    text-align:center;margin-bottom:18px;
+  }
+  .orn{
+    display:flex;align-items:center;gap:14px;justify-content:center;
+    color:var(--gold-soft);margin:0 auto 18px;opacity:.8;
+  }
+  .orn::before,.orn::after{content:"";height:1px;width:54px;background:linear-gradient(90deg,transparent,rgba(202,160,95,.55))}
+  .orn::after{transform:scaleX(-1)}
+
+  /* появление при скролле */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal .d1{transition-delay:.08s}.reveal .d2{transition-delay:.18s}.reveal .d3{transition-delay:.28s}
+  .reveal .d1,.reveal .d2,.reveal .d3{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in .d1,.reveal.in .d2,.reveal.in .d3{opacity:1;transform:none}
+
+  /* ---------- герой ---------- */
+  .hero{
+    position:relative;min-height:92svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 22px 40px;overflow:hidden;
+    background:radial-gradient(130% 85% at 50% -5%, #2c1014 0%, #170b0d 52%, var(--bg) 100%);
+  }
+  .lights{width:100%;max-width:960px;margin:0 auto;display:block;flex:none;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+  .lights circle{fill:#ffdca6;filter:drop-shadow(0 0 5px rgba(255,184,95,.95)) drop-shadow(0 0 16px rgba(255,150,70,.45));animation:flick 3.6s ease-in-out infinite}
+  .lights circle:nth-of-type(2n){animation-delay:.7s}
+  .lights circle:nth-of-type(3n){animation-delay:1.5s}
+  .lights circle:nth-of-type(5n){animation-delay:2.3s;animation-duration:4.6s}
+  @keyframes flick{0%,100%{opacity:1}50%{opacity:.66}}
+
+  .hero-inner{position:relative;z-index:2;margin-top:40px}
+  .hero .kicker{margin-bottom:22px}
+  h1{
+    font-family:var(--serif);font-weight:600;
+    font-size:clamp(36px,9.6vw,64px);line-height:1.18;
+    max-width:13ch;margin:0 auto;
+  }
+  h1 em{
+    font-style:italic;font-weight:600;
+    background:linear-gradient(180deg,#f7dfae 20%,#cf9c54 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{color:var(--muted);margin-top:20px;font-size:16px}
+  .hint{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    color:var(--gold-soft);text-decoration:none;font-size:22px;line-height:1;
+    animation:bob 2.2s ease-in-out infinite;z-index:2;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* плавающие сердечки в герое */
+  .floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .floats span{
+    position:absolute;bottom:-50px;font-size:22px;color:var(--red);
+    opacity:0;animation:rise 16s linear infinite;
+    filter:blur(.4px);
+  }
+  .floats span:nth-child(1){left:8%;animation-delay:1s;font-size:16px}
+  .floats span:nth-child(2){left:24%;animation-delay:6s}
+  .floats span:nth-child(3){left:46%;animation-delay:11s;font-size:14px}
+  .floats span:nth-child(4){left:68%;animation-delay:3.5s;font-size:18px}
+  .floats span:nth-child(5){left:86%;animation-delay:9s}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(-8deg);opacity:0}
+    8%{opacity:.16}
+    85%{opacity:.12}
+    100%{transform:translateY(-105vh) rotate(10deg);opacity:0}
+  }
+
+  /* ---------- телеграм-пузыри ---------- */
+  .chat{display:flex;flex-direction:column;gap:10px;max-width:480px;margin:0 auto}
+  .pill{
+    align-self:center;background:rgba(243,230,214,.07);
+    border-radius:999px;padding:5px 14px;font-size:12.5px;color:var(--muted);
+    letter-spacing:.04em;margin-bottom:6px;
+  }
+  .msg{
+    max-width:84%;padding:11px 15px 8px;border-radius:18px;
+    font-size:16px;line-height:1.45;position:relative;
+    box-shadow:0 3px 14px rgba(0,0,0,.35);
+  }
+  .msg .t{display:block;text-align:right;font-size:11px;color:rgba(243,230,214,.45);margin-top:3px}
+  .him{align-self:flex-end;background:linear-gradient(160deg,#6b1a26,#451019);border-bottom-right-radius:5px}
+  .her{align-self:flex-start;background:#241a1d;border-bottom-left-radius:5px}
+  .chat-note{text-align:center;color:var(--muted);font-size:15px;margin-top:22px;font-style:italic}
+
+  /* ---------- фото ---------- */
+  .photo{
+    position:relative;border-radius:6px;overflow:hidden;
+    border:9px solid #1b1112;outline:1px solid rgba(232,181,106,.22);outline-offset:0;
+    box-shadow:0 18px 50px rgba(0,0,0,.55), 0 0 60px rgba(224,49,75,.05);
+    background:#1b1112;
+  }
+  .photo img{width:100%;height:auto}
+  .photo .corner{
+    position:absolute;font-size:15px;line-height:1;z-index:2;
+    filter:drop-shadow(0 0 6px rgba(224,49,75,.7));
+  }
+  .photo .corner.tl{top:8px;left:8px;transform:rotate(-14deg)}
+  .photo .corner.br{bottom:8px;right:8px;transform:rotate(12deg)}
+  figcaption{
+    text-align:center;font-family:var(--serif);font-style:italic;
+    color:var(--gold-soft);font-size:16px;margin-top:14px;
+  }
+
+  .story-text{text-align:center;max-width:440px;margin:26px auto 0;color:var(--cream)}
+  .story-text strong{font-weight:600;color:#fff}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+  .duo figure{margin:0}
+  .duo figcaption{font-size:14.5px}
+
+  /* ---------- наша неделя ---------- */
+  .week{
+    background:linear-gradient(180deg,var(--bg2),var(--bg));
+    border-top:1px solid rgba(232,181,106,.08);
+    border-bottom:1px solid rgba(232,181,106,.08);
+  }
+  .week p{max-width:460px;margin:0 auto;text-align:center}
+  .week p + p{margin-top:18px}
+  .week .ar{font-size:19px;color:var(--gold);white-space:nowrap}
+
+  /* ---------- приглашение ---------- */
+  .invite-card{
+    position:relative;text-align:center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(224,49,75,.10), transparent 60%),
+      linear-gradient(170deg,#241013 0%,#160a0c 70%);
+    border:1px solid rgba(232,181,106,.28);
+    border-radius:22px;
+    padding:46px 24px 50px;
+    box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 80px rgba(91,22,32,.35);
+    overflow:hidden;
+  }
+  .invite-card::before{
+    content:"";position:absolute;inset:7px;border:1px solid rgba(232,181,106,.14);
+    border-radius:16px;pointer-events:none;
+  }
+  .date{
+    font-family:var(--serif);font-style:italic;font-weight:700;
+    font-size:clamp(52px,15vw,84px);line-height:1.05;
+    background:linear-gradient(180deg,#f9e3b2 15%,#c8954c 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 24px rgba(232,181,106,.25));
+    margin:8px 0 4px;
+  }
+  .date-sub{
+    font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-soft);font-weight:600;
+  }
+  .invite-text{max-width:400px;margin:26px auto 0;color:var(--cream)}
+  .invite-q{
+    font-family:var(--serif);font-style:italic;font-size:26px;
+    margin-top:30px;color:#fff;
+  }
+  .rsvp{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    margin-top:24px;transition:opacity .35s ease,transform .35s ease;
+  }
+  .rsvp.gone{opacity:0;transform:scale(.92)}
+  .rsvp[hidden]{display:none}
+  .btn{
+    font-family:var(--sans);font-weight:700;font-size:18px;
+    color:var(--cream);cursor:pointer;border-radius:999px;
+    padding:15px 32px;min-width:128px;
+    transition:transform .2s ease,box-shadow .25s ease,background .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-main{
+    background:linear-gradient(160deg,#8a1c2e,#4d1019);
+    border:1px solid rgba(232,181,106,.45);
+    box-shadow:0 8px 26px rgba(138,28,46,.45);
+  }
+  .btn-alt{
+    background:rgba(243,230,214,.05);
+    border:1px solid rgba(243,230,214,.3);
+  }
+  .btn:hover{transform:translateY(-3px)}
+  .btn-main:hover{box-shadow:0 14px 36px rgba(180,40,62,.55)}
+  .btn-alt:hover{background:rgba(243,230,214,.1);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .btn:active{transform:scale(.96)}
+  .rsvp-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+  .final{margin-top:14px}
+  .final[hidden]{display:none}
+  .final-tmok{
+    font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:clamp(34px,9vw,48px);color:#fff;
+  }
+  .final-line{margin-top:12px;font-size:18px;color:var(--cream)}
+  .final-hearts{margin-top:18px;font-size:26px;letter-spacing:4px}
+  .final-hearts span{display:inline-block;opacity:0;transform:scale(.2);animation:pop .55s cubic-bezier(.2,1.4,.4,1) forwards}
+  .final-hearts span:nth-child(1){animation-delay:.15s}
+  .final-hearts span:nth-child(2){animation-delay:.3s}
+  .final-hearts span:nth-child(3){animation-delay:.45s}
+  .final-hearts span:nth-child(4){animation-delay:.6s}
+  .final-hearts span:nth-child(5){animation-delay:.75s}
+  @keyframes pop{to{opacity:1;transform:scale(1)}}
+
+  /* ---------- финал ч/б ---------- */
+  .finale{padding-bottom:30px}
+  .finale .photo{border-width:10px}
+  .finale img{width:100%;height:auto;object-fit:cover;object-position:center 32%}
+  .sign{
+    text-align:center;margin-top:30px;
+  }
+  .sign .name{
+    font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold);
+  }
+  .sign .hearts{margin-top:10px;font-size:18px;letter-spacing:3px}
+  footer{
+    text-align:center;padding:34px 22px 46px;color:var(--muted);
+    font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+  }
+
+  /* ---------- десктоп ---------- */
+  @media (min-width:760px){
+    .wrap{max-width:1020px}
+    section{padding:84px 0}
+    .hero{min-height:96svh}
+    .hero-sub{font-size:18px}
+    .story-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;max-width:920px;margin:0 auto}
+    .story-grid .story-text{text-align:left;margin:0}
+    .story-grid h2{text-align:left}
+    .story-grid .orn{justify-content:flex-start;margin-left:0}
+    .duo{gap:28px;max-width:760px;margin:60px auto 0}
+    .chat{max-width:520px}
+    .invite-card{padding:64px 60px 70px;max-width:760px;margin:0 auto}
+    .finale .photo{max-width:920px;margin:0 auto}
+    .finale img{aspect-ratio:16/9}
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.reveal .d1,.reveal .d2,.reveal .d3{opacity:1;transform:none}
+    .floats{display:none}
+    .final-hearts span{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ======== ГЕРОЙ ======== -->
+<header class="hero">
+  <svg class="lights" viewBox="0 0 800 80" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <path d="M0 10 Q400 70 800 10" fill="none" stroke="#3a2421" stroke-width="2"/>
+    <circle cx="48"  cy="16.8" r="4"/>
+    <circle cx="116" cy="24.9" r="4"/>
+    <circle cx="184" cy="31.3" r="4"/>
+    <circle cx="252" cy="35.9" r="4"/>
+    <circle cx="320" cy="38.8" r="4"/>
+    <circle cx="400" cy="40"   r="4"/>
+    <circle cx="480" cy="38.8" r="4"/>
+    <circle cx="548" cy="35.9" r="4"/>
+    <circle cx="616" cy="31.3" r="4"/>
+    <circle cx="684" cy="24.9" r="4"/>
+    <circle cx="752" cy="16.8" r="4"/>
+  </svg>
+
+  <div class="floats" aria-hidden="true">
+    <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+  </div>
+
+  <div class="hero-inner">
+    <p class="kicker">Лизе — и только ей</p>
+    <h1>Лиза, у меня к&nbsp;тебе <em>один вопрос…</em></h1>
+    <p class="hero-sub">Только сначала — немного про нас. Листай.</p>
+  </div>
+
+  <a class="hint" href="#story" aria-label="Листать вниз">↓</a>
+</header>
+
+<main>
+
+  <!-- ======== УТРО ======== -->
+  <section id="story">
+    <div class="wrap reveal">
+      <div class="chat" aria-label="Переписка">
+        <p class="pill">каждое утро</p>
+        <div class="msg him d1">Доброе утречко моя любимая ❤️❤️❤️❤️❤️<span class="t">07:42</span></div>
+        <div class="msg her d2">Доброе утро любимый мой ❤️❤️❤️❤️❤️<span class="t">07:43</span></div>
+      </div>
+      <p class="chat-note d3">И так — каждый день. Ни одного пропуска.</p>
+    </div>
+  </section>
+
+  <!-- ======== ТОТ САМЫЙ БАР ======== -->
+  <section>
+    <div class="wrap reveal">
+      <div class="story-grid">
+        <figure class="d1" style="margin:0">
+          <div class="photo">
+            <span class="corner tl" aria-hidden="true">❤</span>
+            <span class="corner br" aria-hidden="true">❤</span>
+            <img src="./img/mirror-hug.jpg" alt="Мы в баре у зеркала с сердечками и лампочками" loading="lazy">
+          </div>
+          <figcaption>тот самый бар, то самое зеркало</figcaption>
+        </figure>
+        <div class="story-text d2">
+          <p class="kicker">помнишь этот вечер?</p>
+          <h2>Зеркало в&nbsp;сердечках, тёплый свет</h2>
+          <div class="orn">✦</div>
+          <p>Ты положила голову мне на плечо, и я подумал: <strong>хочу, чтобы таких вечеров было много.</strong> Очень много.</p>
+        </div>
+      </div>
+
+      <div class="duo">
+        <figure class="d2">
+          <div class="photo">
+            <img src="./img/mirror-lean.jpg" alt="Ты положила голову мне на плечо" loading="lazy">
+          </div>
+          <figcaption>минута тишины</figcaption>
+        </figure>
+        <figure class="d3">
+          <div class="photo">
+            <img src="./img/mirror-fun.jpg" alt="Ты ставишь мне рожки, оба смеёмся" loading="lazy">
+          </div>
+          <figcaption>и сразу — рожки</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== НАША НЕДЕЛЯ ======== -->
+  <section class="week">
+    <div class="wrap reveal">
+      <p class="kicker">пока мы не вместе насовсем</p>
+      <h2>Наша неделя</h2>
+      <div class="orn">✦</div>
+      <p class="d1">Твои сырники по утрам. Мой велозагон. Вечером — Телемост, и твоё «Дя&nbsp;😋» слышно даже через плохой интернет.</p>
+      <p class="d2">А если скучаю сильнее обычного — электричка в девять утра, и я уже еду к тебе.</p>
+      <p class="d3">Кстати, по-арабски «моя любимая» — <span class="ar">حبيبتي</span>. Самое лёгкое слово во всём учебнике.</p>
+    </div>
+  </section>
+
+  <!-- ======== ДИПЛОМ ======== -->
+  <section>
+    <div class="wrap reveal">
+      <div class="chat" aria-label="Переписка про защиту">
+        <p class="pill">и про 15 июня</p>
+        <div class="msg him d1">Хочешь, выступлю за тебя? «Здравствуйте, я Елизавета Сергеевна…»<span class="t">21:15</span></div>
+        <div class="msg her d2">Они поймут, что это я. Мы же с тобой так похожи 🥰<span class="t">21:16</span></div>
+      </div>
+      <p class="chat-note d3">Похожи, конечно. Но защищаться пойдёшь ты — и справишься блестяще.<br>А вот что будет после защиты…</p>
+    </div>
+  </section>
+
+  <!-- ======== ПРИГЛАШЕНИЕ ======== -->
+  <section>
+    <div class="wrap reveal">
+      <div class="invite-card">
+        <p class="kicker d1">тот самый вопрос</p>
+        <div class="date d1">15 июня</div>
+        <p class="date-sub d1">вечером · после твоей защиты</p>
+        <p class="invite-text d2">Ты выходишь из аудитории — уже юрист. А у входа уже стою я. Дальше вечер наш: едем праздновать тебя.</p>
+        <p class="invite-q d2">Пойдёшь со мной на свидание?</p>
+
+        <div class="rsvp d3" id="rsvp">
+          <button type="button" class="btn btn-main yes">Да ❤️</button>
+          <button type="button" class="btn btn-alt yes">Дя 😋</button>
+        </div>
+        <p class="rsvp-note d3" id="rsvpNote">Правильных ответа два. Неправильных нет.</p>
+
+        <div class="final" id="final" hidden>
+          <p class="final-tmok">Тьмок ❤️💋</p>
+          <p class="final-line">Заеду за тобой, заечка.</p>
+          <p class="final-hearts" aria-label="Пять сердечек"><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== ФИНАЛ ======== -->
+  <section class="finale">
+    <div class="wrap reveal">
+      <div class="photo d1">
+        <img src="./img/hero-bw.jpg" alt="Чёрно-белое фото: мы вместе показываем сердечко руками" loading="lazy">
+      </div>
+      <div class="sign d2">
+        <p class="name">твой Руслан</p>
+        <p class="hearts">❤️❤️❤️❤️❤️</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>15 июня · вечером · после защиты</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- появление при скролле ---- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---- сердечки на canvas ---- */
+  var cv = document.getElementById('fx');
+  var cx = cv.getContext('2d');
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var parts = [], running = false;
+  var COLORS = ['#e0314b','#ff6b81','#c01f38','#f4d29c','#e8b56a'];
+
+  function size(){
+    cv.width  = Math.floor(window.innerWidth * DPR);
+    cv.height = Math.floor(window.innerHeight * DPR);
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  function drawHeart(c, x, y, s, rot, color, alpha){
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot + Math.PI/4);
+    c.globalAlpha = Math.max(alpha, 0);
+    c.fillStyle = color;
+    c.beginPath();
+    c.rect(-s/2, -s/2, s, s);
+    c.arc(0, -s/2, s/2, 0, Math.PI*2);
+    c.arc(-s/2, 0, s/2, 0, Math.PI*2);
+    c.fill();
+    c.restore();
+  }
+
+  function add(x, y, burst){
+    parts.push({
+      x: x*DPR, y: y*DPR,
+      vx: (Math.random()-.5) * (burst ? 8 : 1.2) * DPR,
+      vy: burst ? (-(Math.random()*9 + 3)) * DPR : (Math.random()*1.4 + .8) * DPR,
+      s: (Math.random()*12 + 7) * DPR,
+      r: Math.random()*Math.PI*2,
+      vr: (Math.random()-.5)*.1,
+      a: 1,
+      g: (burst ? .22 : .012) * DPR,
+      decay: burst ? .009 : .0042,
+      sway: Math.random()*Math.PI*2,
+      c: COLORS[Math.random()*COLORS.length|0]
+    });
+  }
+
+  function tick(){
+    cx.clearRect(0, 0, cv.width, cv.height);
+    var alive = [];
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.sway += .03;
+      p.vy += p.g;
+      p.x += p.vx + Math.sin(p.sway) * .5 * DPR;
+      p.y += p.vy;
+      p.r += p.vr;
+      p.a -= p.decay;
+      if (p.a > 0 && p.y < cv.height + 80*DPR){
+        drawHeart(cx, p.x, p.y, p.s, p.r, p.c, p.a);
+        alive.push(p);
+      }
+    }
+    parts = alive;
+    if (parts.length){ requestAnimationFrame(tick); }
+    else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  function ensure(){ if (!running){ running = true; requestAnimationFrame(tick); } }
+
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 70; i++) add(x, y, true);
+    ensure();
+  }
+  function rain(){
+    if (reduce) return;
+    var n = 0;
+    var id = setInterval(function(){
+      for (var i = 0; i < 3; i++) add(Math.random()*window.innerWidth, -24, false);
+      if (++n > 55) clearInterval(id);
+    }, 90);
+    ensure();
+  }
+
+  /* ---- RSVP ---- */
+  var rsvp  = document.getElementById('rsvp');
+  var note  = document.getElementById('rsvpNote');
+  var fin   = document.getElementById('final');
+  var done  = false;
+
+  document.querySelectorAll('.yes').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      if (done) return;
+      done = true;
+      var rect = btn.getBoundingClientRect();
+      var x = (e.clientX || rect.left + rect.width/2);
+      var y = (e.clientY || rect.top + rect.height/2);
+      burst(x, y);
+      rain();
+      rsvp.classList.add('gone');
+      note.style.display = 'none';
+      setTimeout(function(){
+        rsvp.hidden = true;
+        fin.hidden = false;
+        document.title = 'Тьмок ❤️💋';
+      }, reduce ? 0 : 360);
+    });
+  });
+})();
+</script>
+</body>
+</html>
